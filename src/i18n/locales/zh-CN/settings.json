@@ -146,10 +146,35 @@
   "agentPermissions": {
     "title": "Build 和 Agent 权限",
     "description": "配置 Build 和 Agent 内置工具的权限。",
+    "scopeDescription": "始终允许是适用于未来请求的全局偏好，并非仅适用于当前请求或应用。独立的安全检查仍可能执行。",
     "defaultAllowedTools": "默认允许的工具 ({{count}})",
     "ask": "询问",
     "alwaysAllow": "始终允许",
-    "neverAllow": "从不允许"
+    "neverAllow": "从不允许",
+    "showTechnicalDetails": "技术详情",
+    "hideTechnicalDetails": "隐藏技术详情",
+    "technicalName": "原始工具名称：",
+    "technicalDescription": "原始描述：",
+    "permissionFor": "{{action}}的权限",
+    "actions": {
+      "add_dependency": { "label": "安装软件包", "summary": "下载第三方代码，并可能运行软件包安装脚本。" },
+      "execute_sql": { "label": "运行数据库查询", "summary": "运行可能更改已存储数据或数据库架构的 SQL。" },
+      "web_search": { "label": "搜索网页", "summary": "在网页上搜索信息。" },
+      "web_crawl": { "label": "查看网站", "summary": "获取并检查网站页面。" },
+      "reinstall_and_restart_app": { "label": "重新安装软件包并重启预览", "summary": "重新安装项目软件包并重启预览。" },
+      "run_shell": { "label": "运行命令", "summary": "运行命令；独立的安全审查仍可能执行。" },
+      "write_file": { "label": "写入文件", "summary": "创建或写入项目文件。" },
+      "search_replace": { "label": "编辑匹配文本", "summary": "替换项目文件中的匹配文本。" },
+      "read_file": { "label": "读取文件", "summary": "读取项目文件。" },
+      "list_files": { "label": "列出文件", "summary": "列出项目中的文件。" },
+      "delete_file": { "label": "删除文件", "summary": "删除项目文件。" },
+      "rename_file": { "label": "重命名文件", "summary": "重命名或移动项目文件。" },
+      "copy_file": { "label": "复制文件", "summary": "将文件复制到项目中。" },
+      "run_type_checks": { "label": "检查类型", "summary": "运行项目类型检查。" },
+      "run_build": { "label": "构建项目", "summary": "运行项目构建。" },
+      "run_tests": { "label": "运行测试", "summary": "运行项目测试。" },
+      "restart_app": { "label": "重启预览", "summary": "重启应用预览。" }
+    }
   },
   "toolsMcp": {
     "title": "工具 (MCP)",

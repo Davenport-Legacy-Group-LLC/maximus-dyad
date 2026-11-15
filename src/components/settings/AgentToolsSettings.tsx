@@ -45,9 +45,14 @@ export function AgentToolsSettings() {
 
   return (
     <div className="space-y-6">
-      <p className="text-sm text-muted-foreground">
-        {t("agentPermissions.description")}
-      </p>
+      <div className="space-y-1">
+        <p className="text-sm text-muted-foreground">
+          {t("agentPermissions.description")}
+        </p>
+        <p className="text-xs text-muted-foreground">
+          {t("agentPermissions.scopeDescription")}
+        </p>
+      </div>
 
       {/* Requires approval tools */}
       <div className="space-y-2">
@@ -87,7 +92,8 @@ export function AgentToolsSettings() {
           hidden={!showAutoApproved}
           className="space-y-2 pl-6"
         >
-          {autoApprovedTools.map((tool: AgentTool) => (
+          {showAutoApproved &&
+            autoApprovedTools.map((tool: AgentTool) => (
               <ToolConsentRow
                 key={tool.name}
                 name={tool.name}
@@ -120,11 +126,11 @@ function ToolConsentRow({
   const [showDetails, setShowDetails] = useState(false);
   const { label, summary } = getAgentToolPresentation(name, t);
   return (
-    <div className="border rounded p-3">
+    <div className="border rounded p-3" data-testid={`agent-permission-${name}`}>
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0 flex-1">
           <div className="text-sm font-medium">{label}</div>
-          <div className="text-xs text-muted-foreground truncate">
+          <div className="text-xs text-muted-foreground">
             {summary ?? `${description?.slice(0, 100)}${description?.length > 100 ? "..." : ""}`}
           </div>
         </div>
@@ -169,19 +175,23 @@ function ToolConsentRow({
         hidden={!showDetails}
         className="mt-1 space-y-1 rounded bg-muted p-2 text-xs"
       >
-        <div>
-          <span className="font-medium">
-            {t("agentPermissions.technicalName")}:
-          </span>{" "}
-          <code>{name}</code>
-        </div>
-        {description && (
-          <div className="whitespace-pre-wrap break-words">
-            <span className="font-medium">
-              {t("agentPermissions.technicalDescription")}:
-            </span>{" "}
-            {description}
-          </div>
+        {showDetails && (
+          <>
+            <div>
+              <span className="font-medium">
+                {t("agentPermissions.technicalName")}
+              </span>{" "}
+              <code>{name}</code>
+            </div>
+            {description && (
+              <div className="whitespace-pre-wrap break-words">
+                <span className="font-medium">
+                  {t("agentPermissions.technicalDescription")}
+                </span>{" "}
+                {description}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

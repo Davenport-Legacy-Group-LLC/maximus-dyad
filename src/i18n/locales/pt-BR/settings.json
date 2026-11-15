@@ -151,10 +151,35 @@
   "agentPermissions": {
     "title": "Permissões do Build e do Agente",
     "description": "Configure as permissões para as ferramentas integradas do Build e do Agente.",
+    "scopeDescription": "Sempre permitir é uma preferência global para solicitações futuras, não apenas para esta solicitação ou app. Verificações de segurança independentes ainda podem ser aplicadas.",
     "defaultAllowedTools": "Ferramentas permitidas por padrão ({{count}})",
     "ask": "Perguntar",
     "alwaysAllow": "Sempre permitir",
-    "neverAllow": "Nunca permitir"
+    "neverAllow": "Nunca permitir",
+    "showTechnicalDetails": "Detalhes técnicos",
+    "hideTechnicalDetails": "Ocultar detalhes técnicos",
+    "technicalName": "Nome original da ferramenta:",
+    "technicalDescription": "Descrição original:",
+    "permissionFor": "Permissão para {{action}}",
+    "actions": {
+      "add_dependency": { "label": "Instalar pacotes", "summary": "Baixa código de terceiros e pode executar scripts de instalação dos pacotes." },
+      "execute_sql": { "label": "Executar uma consulta no banco de dados", "summary": "Executa SQL que pode alterar dados armazenados ou o esquema do banco de dados." },
+      "web_search": { "label": "Pesquisar na web", "summary": "Pesquisa informações na web." },
+      "web_crawl": { "label": "Inspecionar um site", "summary": "Busca e inspeciona páginas de um site." },
+      "reinstall_and_restart_app": { "label": "Reinstalar pacotes e reiniciar a prévia", "summary": "Reinstala os pacotes do projeto e reinicia a prévia." },
+      "run_shell": { "label": "Executar um comando", "summary": "Executa um comando; uma revisão de segurança independente ainda pode ser aplicada." },
+      "write_file": { "label": "Gravar um arquivo", "summary": "Cria ou grava um arquivo do projeto." },
+      "search_replace": { "label": "Editar texto correspondente", "summary": "Substitui texto correspondente em um arquivo do projeto." },
+      "read_file": { "label": "Ler um arquivo", "summary": "Lê um arquivo do projeto." },
+      "list_files": { "label": "Listar arquivos", "summary": "Lista os arquivos do projeto." },
+      "delete_file": { "label": "Excluir um arquivo", "summary": "Exclui um arquivo do projeto." },
+      "rename_file": { "label": "Renomear um arquivo", "summary": "Renomeia ou move um arquivo do projeto." },
+      "copy_file": { "label": "Copiar um arquivo", "summary": "Copia um arquivo para o projeto." },
+      "run_type_checks": { "label": "Verificar tipos", "summary": "Executa as verificações de tipos do projeto." },
+      "run_build": { "label": "Compilar o projeto", "summary": "Executa a compilação do projeto." },
+      "run_tests": { "label": "Executar testes", "summary": "Executa os testes do projeto." },
+      "restart_app": { "label": "Reiniciar a prévia", "summary": "Reinicia a prévia do app." }
+    }
   },
   "toolsMcp": {
     "title": "Ferramentas (MCP)",

@@ -151,10 +151,35 @@
   "agentPermissions": {
     "title": "Build and Agent Permissions",
     "description": "Configure permissions for built-in Build and Agent tools.",
+    "scopeDescription": "Always allow is a global preference for future requests, not just this request or app. Separate safety checks may still apply.",
     "defaultAllowedTools": "Default allowed tools ({{count}})",
     "ask": "Ask",
     "alwaysAllow": "Always allow",
-    "neverAllow": "Never allow"
+    "neverAllow": "Never allow",
+    "showTechnicalDetails": "Technical details",
+    "hideTechnicalDetails": "Hide technical details",
+    "technicalName": "Original tool name:",
+    "technicalDescription": "Original description:",
+    "permissionFor": "Permission for {{action}}",
+    "actions": {
+      "add_dependency": { "label": "Install packages", "summary": "Downloads third-party code and may run package install scripts." },
+      "execute_sql": { "label": "Run a database query", "summary": "Runs SQL that may change stored data or the database schema." },
+      "web_search": { "label": "Search the web", "summary": "Searches the web for information." },
+      "web_crawl": { "label": "Inspect a website", "summary": "Fetches and inspects pages from a website." },
+      "reinstall_and_restart_app": { "label": "Reinstall packages and restart preview", "summary": "Reinstalls project packages and restarts the preview." },
+      "run_shell": { "label": "Run a command", "summary": "Runs a command on your computer. Each command requires an independent safety review." },
+      "write_file": { "label": "Write a file", "summary": "Creates or writes a project file." },
+      "search_replace": { "label": "Edit matching text", "summary": "Replaces matching text in a project file." },
+      "read_file": { "label": "Read a file", "summary": "Reads a project file." },
+      "list_files": { "label": "List files", "summary": "Lists files in the project." },
+      "delete_file": { "label": "Delete a file", "summary": "Deletes a project file." },
+      "rename_file": { "label": "Rename a file", "summary": "Renames or moves a project file." },
+      "copy_file": { "label": "Copy a file", "summary": "Copies a file into the project." },
+      "run_type_checks": { "label": "Check types", "summary": "Runs the project's type checks." },
+      "run_build": { "label": "Build the project", "summary": "Runs the project's build." },
+      "run_tests": { "label": "Run tests", "summary": "Runs the project's tests." },
+      "restart_app": { "label": "Restart the preview", "summary": "Restarts the app preview." }
+    }
   },
   "toolsMcp": {
     "title": "Tools (MCP)",

@@ -151,10 +151,35 @@
   "agentPermissions": {
     "title": "Build 및 에이전트 권한",
     "description": "Build 및 에이전트 내장 도구에 대한 권한을 설정합니다.",
+    "scopeDescription": "항상 허용은 이 요청이나 앱에만 적용되지 않고 향후 요청에 적용되는 전역 설정입니다. 별도의 안전 검토가 계속 적용될 수 있습니다.",
     "defaultAllowedTools": "기본 허용 도구 ({{count}})",
     "ask": "물어보기",
     "alwaysAllow": "항상 허용",
-    "neverAllow": "허용 안 함"
+    "neverAllow": "허용 안 함",
+    "showTechnicalDetails": "기술 세부정보",
+    "hideTechnicalDetails": "기술 세부정보 숨기기",
+    "technicalName": "원래 도구 이름:",
+    "technicalDescription": "원래 설명:",
+    "permissionFor": "{{action}} 권한",
+    "actions": {
+      "add_dependency": { "label": "패키지 설치", "summary": "서드파티 코드를 다운로드하며 패키지 설치 스크립트를 실행할 수 있습니다." },
+      "execute_sql": { "label": "데이터베이스 쿼리 실행", "summary": "저장된 데이터나 데이터베이스 스키마를 변경할 수 있는 SQL을 실행합니다." },
+      "web_search": { "label": "웹 검색", "summary": "웹에서 정보를 검색합니다." },
+      "web_crawl": { "label": "웹사이트 살펴보기", "summary": "웹사이트 페이지를 가져와 확인합니다." },
+      "reinstall_and_restart_app": { "label": "패키지 재설치 및 미리보기 재시작", "summary": "프로젝트 패키지를 재설치하고 미리보기를 다시 시작합니다." },
+      "run_shell": { "label": "명령 실행", "summary": "명령을 실행합니다. 별도의 안전 검토가 계속 적용될 수 있습니다." },
+      "write_file": { "label": "파일 작성", "summary": "프로젝트 파일을 만들거나 작성합니다." },
+      "search_replace": { "label": "일치하는 텍스트 수정", "summary": "프로젝트 파일에서 일치하는 텍스트를 바꿉니다." },
+      "read_file": { "label": "파일 읽기", "summary": "프로젝트 파일을 읽습니다." },
+      "list_files": { "label": "파일 목록 보기", "summary": "프로젝트의 파일을 나열합니다." },
+      "delete_file": { "label": "파일 삭제", "summary": "프로젝트 파일을 삭제합니다." },
+      "rename_file": { "label": "파일 이름 변경", "summary": "프로젝트 파일의 이름을 바꾸거나 이동합니다." },
+      "copy_file": { "label": "파일 복사", "summary": "파일을 프로젝트에 복사합니다." },
+      "run_type_checks": { "label": "타입 검사", "summary": "프로젝트 타입 검사를 실행합니다." },
+      "run_build": { "label": "프로젝트 빌드", "summary": "프로젝트 빌드를 실행합니다." },
+      "run_tests": { "label": "테스트 실행", "summary": "프로젝트 테스트를 실행합니다." },
+      "restart_app": { "label": "미리보기 재시작", "summary": "앱 미리보기를 다시 시작합니다." }
+    }
   },
   "toolsMcp": {
     "title": "도구 (MCP)",

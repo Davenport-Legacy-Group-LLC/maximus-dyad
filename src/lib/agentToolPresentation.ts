@@ -17,6 +17,9 @@ export type AgentToolPresentationKey =
   | "run_tests"
   | "restart_app";
 
+type AgentToolPresentationTranslationKey =
+  `agentPermissions.actions.${AgentToolPresentationKey}.${"label" | "summary"}`;
+
 const KNOWN_ACTIONS = new Set<AgentToolPresentationKey>([
   "add_dependency",
   "execute_sql",
@@ -39,18 +42,18 @@ const KNOWN_ACTIONS = new Set<AgentToolPresentationKey>([
 
 export function getAgentToolPresentation(
   toolName: string,
-  translate: (key: string) => string,
+  translate: (key: AgentToolPresentationTranslationKey) => string,
   isExternal = false,
 ) {
   if (isExternal) {
     return { label: toolName };
   }
 
-  const labelKey = `agentPermissions.actions.${toolName}.label`;
-  if (KNOWN_ACTIONS.has(toolName as AgentToolPresentationKey)) {
+  const action = toolName as AgentToolPresentationKey;
+  if (KNOWN_ACTIONS.has(action)) {
     return {
-      label: translate(labelKey),
-      summary: translate(`agentPermissions.actions.${toolName}.summary`),
+      label: translate(`agentPermissions.actions.${action}.label`),
+      summary: translate(`agentPermissions.actions.${action}.summary`),
     };
   }
 

@@ -151,10 +151,35 @@
   "agentPermissions": {
     "title": "Build ve Ajan İzinleri",
     "description": "Yerleşik Build ve Ajan araçları için izinleri yapılandırın.",
+    "scopeDescription": "Her zaman izin ver, yalnızca bu istek veya uygulama için değil, gelecekteki istekler için genel bir tercihtir. Bağımsız güvenlik kontrolleri yine uygulanabilir.",
     "defaultAllowedTools": "Varsayılan izin verilen araçlar ({{count}})",
     "ask": "Sor",
     "alwaysAllow": "Her zaman izin ver",
-    "neverAllow": "Asla izin verme"
+    "neverAllow": "Asla izin verme",
+    "showTechnicalDetails": "Teknik ayrıntılar",
+    "hideTechnicalDetails": "Teknik ayrıntıları gizle",
+    "technicalName": "Orijinal araç adı:",
+    "technicalDescription": "Orijinal açıklama:",
+    "permissionFor": "{{action}} için izin",
+    "actions": {
+      "add_dependency": { "label": "Paketleri yükle", "summary": "Üçüncü taraf kodunu indirir ve paket kurulum betiklerini çalıştırabilir." },
+      "execute_sql": { "label": "Veritabanı sorgusu çalıştır", "summary": "Kaydedilmiş verileri veya veritabanı şemasını değiştirebilecek SQL çalıştırır." },
+      "web_search": { "label": "Web'de ara", "summary": "Web'de bilgi arar." },
+      "web_crawl": { "label": "Web sitesini incele", "summary": "Bir web sitesinin sayfalarını alır ve inceler." },
+      "reinstall_and_restart_app": { "label": "Paketleri yeniden yükle ve önizlemeyi yeniden başlat", "summary": "Proje paketlerini yeniden yükler ve önizlemeyi yeniden başlatır." },
+      "run_shell": { "label": "Komut çalıştır", "summary": "Bir komut çalıştırır; bağımsız güvenlik incelemesi yine uygulanabilir." },
+      "write_file": { "label": "Dosya yaz", "summary": "Proje dosyası oluşturur veya yazar." },
+      "search_replace": { "label": "Eşleşen metni düzenle", "summary": "Proje dosyasındaki eşleşen metni değiştirir." },
+      "read_file": { "label": "Dosya oku", "summary": "Bir proje dosyasını okur." },
+      "list_files": { "label": "Dosyaları listele", "summary": "Projede bulunan dosyaları listeler." },
+      "delete_file": { "label": "Dosyayı sil", "summary": "Bir proje dosyasını siler." },
+      "rename_file": { "label": "Dosyayı yeniden adlandır", "summary": "Bir proje dosyasını yeniden adlandırır veya taşır." },
+      "copy_file": { "label": "Dosyayı kopyala", "summary": "Bir dosyayı projeye kopyalar." },
+      "run_type_checks": { "label": "Tür denetimi yap", "summary": "Projenin tür denetimlerini çalıştırır." },
+      "run_build": { "label": "Projeyi derle", "summary": "Projenin derlemesini çalıştırır." },
+      "run_tests": { "label": "Testleri çalıştır", "summary": "Projenin testlerini çalıştırır." },
+      "restart_app": { "label": "Önizlemeyi yeniden başlat", "summary": "Uygulama önizlemesini yeniden başlatır." }
+    }
   },
   "toolsMcp": {
     "title": "Araçlar (MCP)",

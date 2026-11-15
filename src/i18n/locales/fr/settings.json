@@ -151,10 +151,35 @@
   "agentPermissions": {
     "title": "Autorisations des modes Build et Agent",
     "description": "Configurez les autorisations des outils intégrés des modes Build et Agent.",
+    "scopeDescription": "L’autorisation permanente est une préférence globale pour les prochaines demandes, pas seulement pour cette demande ou cette application. Des contrôles de sécurité indépendants peuvent toujours s’appliquer.",
     "defaultAllowedTools": "Outils autorisés par défaut ({{count}})",
     "ask": "Demander",
     "alwaysAllow": "Toujours autoriser",
-    "neverAllow": "Ne jamais autoriser"
+    "neverAllow": "Ne jamais autoriser",
+    "showTechnicalDetails": "Détails techniques",
+    "hideTechnicalDetails": "Masquer les détails techniques",
+    "technicalName": "Nom technique :",
+    "technicalDescription": "Description d’origine :",
+    "permissionFor": "Autorisation pour {{action}}",
+    "actions": {
+      "add_dependency": { "label": "Installer des packages", "summary": "Télécharge du code tiers et peut exécuter des scripts d’installation." },
+      "execute_sql": { "label": "Exécuter une requête de base de données", "summary": "Exécute du SQL pouvant modifier les données enregistrées ou le schéma de la base de données." },
+      "web_search": { "label": "Rechercher sur le Web", "summary": "Recherche des informations sur le Web." },
+      "web_crawl": { "label": "Consulter un site Web", "summary": "Récupère et examine des pages d’un site Web." },
+      "reinstall_and_restart_app": { "label": "Réinstaller les packages et redémarrer l’aperçu", "summary": "Réinstalle les packages du projet et redémarre l’aperçu." },
+      "run_shell": { "label": "Exécuter une commande", "summary": "Exécute une commande sur votre ordinateur a0; chaque commande nécessite une vérification de sécurité indépendante." },
+      "write_file": { "label": "Écrire un fichier", "summary": "Crée ou écrit un fichier du projet." },
+      "search_replace": { "label": "Modifier le texte correspondant", "summary": "Remplace le texte correspondant dans un fichier du projet." },
+      "read_file": { "label": "Lire un fichier", "summary": "Lit un fichier du projet." },
+      "list_files": { "label": "Lister les fichiers", "summary": "Liste les fichiers du projet." },
+      "delete_file": { "label": "Supprimer un fichier", "summary": "Supprime un fichier du projet." },
+      "rename_file": { "label": "Renommer un fichier", "summary": "Renomme ou déplace un fichier du projet." },
+      "copy_file": { "label": "Copier un fichier", "summary": "Copie un fichier dans le projet." },
+      "run_type_checks": { "label": "Vérifier les types", "summary": "Exécute les vérifications de types du projet." },
+      "run_build": { "label": "Compiler le projet", "summary": "Exécute la compilation du projet." },
+      "run_tests": { "label": "Exécuter les tests", "summary": "Exécute les tests du projet." },
+      "restart_app": { "label": "Redémarrer l’aperçu", "summary": "Redémarre l’aperçu de l’application." }
+    }
   },
   "toolsMcp": {
     "title": "Outils (MCP)",

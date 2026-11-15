@@ -149,10 +149,35 @@
   "agentPermissions": {
     "title": "Permisos de Build y Agente",
     "description": "Configura los permisos para las herramientas integradas de Build y Agente.",
+    "scopeDescription": "Permitir siempre es una preferencia global para futuras solicitudes, no solo para esta solicitud o aplicación. Aún pueden aplicarse comprobaciones de seguridad independientes.",
     "defaultAllowedTools": "Herramientas permitidas por defecto ({{count}})",
     "ask": "Preguntar",
     "alwaysAllow": "Permitir siempre",
-    "neverAllow": "Nunca permitir"
+    "neverAllow": "Nunca permitir",
+    "showTechnicalDetails": "Detalles técnicos",
+    "hideTechnicalDetails": "Ocultar detalles técnicos",
+    "technicalName": "Nombre original de la herramienta:",
+    "technicalDescription": "Descripción original:",
+    "permissionFor": "Permiso para {{action}}",
+    "actions": {
+      "add_dependency": { "label": "Instalar paquetes", "summary": "Descarga código de terceros y puede ejecutar scripts de instalación." },
+      "execute_sql": { "label": "Ejecutar una consulta de base de datos", "summary": "Ejecuta SQL que puede cambiar datos almacenados o el esquema de la base de datos." },
+      "web_search": { "label": "Buscar en la web", "summary": "Busca información en la web." },
+      "web_crawl": { "label": "Inspeccionar un sitio web", "summary": "Obtiene e inspecciona páginas de un sitio web." },
+      "reinstall_and_restart_app": { "label": "Reinstalar paquetes y reiniciar la vista previa", "summary": "Reinstala los paquetes del proyecto y reinicia la vista previa." },
+      "run_shell": { "label": "Ejecutar un comando", "summary": "Ejecuta un comando en tu equipo. Cada comando requiere una revisión de seguridad independiente." },
+      "write_file": { "label": "Escribir un archivo", "summary": "Crea o escribe un archivo del proyecto." },
+      "search_replace": { "label": "Editar texto coincidente", "summary": "Reemplaza texto coincidente en un archivo del proyecto." },
+      "read_file": { "label": "Leer un archivo", "summary": "Lee un archivo del proyecto." },
+      "list_files": { "label": "Listar archivos", "summary": "Enumera los archivos del proyecto." },
+      "delete_file": { "label": "Eliminar un archivo", "summary": "Elimina un archivo del proyecto." },
+      "rename_file": { "label": "Cambiar el nombre de un archivo", "summary": "Cambia el nombre o mueve un archivo del proyecto." },
+      "copy_file": { "label": "Copiar un archivo", "summary": "Copia un archivo al proyecto." },
+      "run_type_checks": { "label": "Comprobar tipos", "summary": "Ejecuta las comprobaciones de tipos del proyecto." },
+      "run_build": { "label": "Crear el proyecto", "summary": "Ejecuta la compilación del proyecto." },
+      "run_tests": { "label": "Ejecutar pruebas", "summary": "Ejecuta las pruebas del proyecto." },
+      "restart_app": { "label": "Reiniciar la vista previa", "summary": "Reinicia la vista previa de la aplicación." }
+    }
   },
   "toolsMcp": {
     "title": "Herramientas (MCP)",
