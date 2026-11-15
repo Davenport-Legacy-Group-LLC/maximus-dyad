@@ -15,11 +15,13 @@ import {
 import { Loader2, ChevronRight } from "lucide-react";
 import { AgentToolConsent } from "@/lib/schemas";
 import { useTranslation } from "react-i18next";
+import { getAgentToolPresentation } from "@/lib/agentToolPresentation";
 
 export function AgentToolsSettings() {
   const { tools, isLoading, setConsent } = useAgentTools();
   const { t } = useTranslation("settings");
   const [showAutoApproved, setShowAutoApproved] = useState(false);
+  const autoApprovedId = React.useId();
 
   const handleConsentChange = (
     toolName: AgentToolName,
@@ -66,6 +68,8 @@ export function AgentToolsSettings() {
       <div className="space-y-3">
         <button
           type="button"
+          aria-expanded={showAutoApproved}
+          aria-controls={autoApprovedId}
           onClick={() => setShowAutoApproved(!showAutoApproved)}
           className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
@@ -78,9 +82,12 @@ export function AgentToolsSettings() {
             })}
           </span>
         </button>
-        {showAutoApproved && (
-          <div className="space-y-2 pl-6">
-            {autoApprovedTools.map((tool: AgentTool) => (
+        <div
+          id={autoApprovedId}
+          hidden={!showAutoApproved}
+          className="space-y-2 pl-6"
+        >
+          {autoApprovedTools.map((tool: AgentTool) => (
               <ToolConsentRow
                 key={tool.name}
                 name={tool.name}
@@ -91,8 +98,7 @@ export function AgentToolsSettings() {
                 }
               />
             ))}
-          </div>
-        )}
+        </div>
       </div>
     </div>
   );
@@ -110,20 +116,28 @@ function ToolConsentRow({
   onConsentChange: (consent: AgentToolConsent) => void;
 }) {
   const { t } = useTranslation("settings");
+  const detailsId = React.useId();
+  const [showDetails, setShowDetails] = useState(false);
+  const { label, summary } = getAgentToolPresentation(name, t);
   return (
     <div className="border rounded p-3">
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-sm">{name}</div>
+          <div className="text-sm font-medium">{label}</div>
           <div className="text-xs text-muted-foreground truncate">
-            {description?.slice(0, 100)} {description?.length > 100 && "..."}
+            {summary ?? `${description?.slice(0, 100)}${description?.length > 100 ? "..." : ""}`}
           </div>
         </div>
         <Select
           value={consent}
-          onValueChange={(v) => onConsentChange(v as AgentToolConsent)}
+          onValueChange={(value) => {
+            if (value !== null) onConsentChange(value as AgentToolConsent);
+          }}
         >
-          <SelectTrigger className="w-[140px] h-8">
+          <SelectTrigger
+            className="w-[140px] h-8"
+            aria-label={t("agentPermissions.permissionFor", { action: label })}
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -136,6 +150,39 @@ function ToolConsentRow({
             </SelectItem>
           </SelectContent>
         </Select>
+      </div>
+      <button
+        type="button"
+        aria-expanded={showDetails}
+        aria-controls={detailsId}
+        onClick={() => setShowDetails((expanded) => !expanded)}
+        className="mt-2 text-xs text-muted-foreground hover:text-foreground hover:underline"
+      >
+        {t(
+          showDetails
+            ? "agentPermissions.hideTechnicalDetails"
+            : "agentPermissions.showTechnicalDetails",
+        )}
+      </button>
+      <div
+        id={detailsId}
+        hidden={!showDetails}
+        className="mt-1 space-y-1 rounded bg-muted p-2 text-xs"
+      >
+        <div>
+          <span className="font-medium">
+            {t("agentPermissions.technicalName")}:
+          </span>{" "}
+          <code>{name}</code>
+        </div>
+        {description && (
+          <div className="whitespace-pre-wrap break-words">
+            <span className="font-medium">
+              {t("agentPermissions.technicalDescription")}:
+            </span>{" "}
+            {description}
+          </div>
+        )}
       </div>
     </div>
   );
