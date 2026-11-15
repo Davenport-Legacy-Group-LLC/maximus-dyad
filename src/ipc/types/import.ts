@@ -61,6 +61,23 @@ export const importContracts = {
     input: CheckAiRulesParamsSchema,
     output: CheckAiRulesResultSchema,
   }),
+
+  importChatHistory: defineContract({
+    channel: "import-chat-history",
+    input: z.void(),
+    output: z
+      .object({
+        importedChats: z.number().int().nonnegative(),
+        importedMessages: z.number().int().nonnegative(),
+        skippedUnmatchedProjects: z.number().int().nonnegative(),
+        skippedDuplicateChats: z.number().int().nonnegative(),
+      })
+      .nullable(),
+    invalidates: (_input, result) =>
+      result && result.importedChats > 0
+        ? [{ family: "chats" }, { family: "apps" }]
+        : [],
+  }),
 } as const;
 
 // =============================================================================

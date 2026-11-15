@@ -55,6 +55,7 @@ import { activeSettingsSectionAtom } from "@/atoms/viewAtoms";
 import { SECTION_IDS, SETTING_IDS } from "@/lib/settingsSearchIndex";
 import { SubagentSettings } from "@/components/settings/SubagentSettings";
 import { RunTypeScriptForWholeProjectSwitch } from "@/components/RunTypeScriptForWholeProjectSwitch";
+import { ImportChatHistory } from "@/components/settings/ImportChatHistory";
 
 const hint = "text-[13px] leading-relaxed text-muted-foreground";
 
@@ -213,6 +214,10 @@ export default function SettingsPage() {
             title="Advanced"
             description="We recommend keeping the defaults unless something isn't working."
           >
+            <div id={SETTING_IDS.importChatHistory}>
+              <ImportChatHistory />
+            </div>
+
             <div
               id={SETTING_IDS.enableSandboxScriptExecution}
               className="space-y-1.5"

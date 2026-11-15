@@ -1,3 +1,4 @@
+import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { AgentConsentBanner } from "./AgentConsentBanner";
@@ -234,7 +235,8 @@ describe("AgentConsentBanner", () => {
         onClose={vi.fn()}
       />,
     );
-    expect(screen.getByText("Retry safety review for Run a command")).toBeVisible();
+    expect(screen.getByText(/Retry safety review for/)).toBeVisible();
+    expect(screen.getByText("Run a command", { exact: true })).toBeVisible();
     expect(screen.getByRole("button", { name: "Retry review" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Always allow" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Allow once" })).toBeNull();

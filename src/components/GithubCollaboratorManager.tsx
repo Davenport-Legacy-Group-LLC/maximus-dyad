@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +13,7 @@ import { SimpleAvatar } from "@/components/ui/SimpleAvatar";
 import { ipc } from "@/ipc/types";
 import { queryKeys } from "@/lib/queryKeys";
 import { useGithubCollaborators } from "@/hooks/useGithubCollaborators";
+import { useSettings } from "@/hooks/useSettings";
 import {
   Trash2,
   UserPlus,
@@ -54,8 +55,14 @@ export function GithubCollaboratorManager({
   githubRepo,
 }: CollaboratorManagerProps) {
   const queryClient = useQueryClient();
+  const { settings, settingsLoading } = useSettings();
+  const hasGithubCredentials =
+    !settingsLoading && Boolean(settings?.githubAccessToken?.value);
   const queryParams = { appId, owner: githubOrg, repo: githubRepo };
-  const { data, isError } = useGithubCollaborators(queryParams);
+  const { data, isError } = useGithubCollaborators({
+    ...queryParams,
+    enabled: hasGithubCredentials,
+  });
   const collaborators: Collaborator[] = data?.collaborators ?? [];
   // null until this app's access is known. A failed load keeps the form usable.
   const canManage = data ? data.canManage : isError ? true : null;
@@ -66,6 +73,13 @@ export function GithubCollaboratorManager({
     string | null
   >(null);
 
+  useEffect(() => {
+    if (!hasGithubCredentials) {
+      setInviteUsername("");
+      setCollaboratorToDelete(null);
+    }
+  }, [hasGithubCredentials]);
+
   const refreshCollaborators = () =>
     queryClient.invalidateQueries({
       queryKey: queryKeys.github.collaborators(queryParams),
@@ -74,7 +88,7 @@ export function GithubCollaboratorManager({
   const handleInvite = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmedUsername = inviteUsername.trim();
-    if (!trimmedUsername) return;
+    if (!hasGithubCredentials || !trimmedUsername) return;
 
     setIsInviting(true);
     try {
@@ -91,7 +105,7 @@ export function GithubCollaboratorManager({
   };
 
   const handleRemove = async () => {
-    if (!collaboratorToDelete) return;
+    if (!hasGithubCredentials || !collaboratorToDelete) return;
 
     try {
       await ipc.github.removeCollaborator({
@@ -138,7 +152,15 @@ export function GithubCollaboratorManager({
         }`}
       >
         <CardContent className="space-y-4">
-          {canManage === null ? (
+          {!hasGithubCredentials ? (
+            <div
+              className="text-sm text-center py-4 text-gray-500"
+              data-testid="collaborators-signed-out"
+            >
+              Connect your GitHub account above to view and manage
+              collaborators.
+            </div>
+          ) : canManage === null ? (
             <div className="text-sm text-center py-4 text-gray-500">
               Loading collaborators...
             </div>
@@ -235,7 +257,7 @@ export function GithubCollaboratorManager({
       </div>
 
       <AlertDialog
-        open={!!collaboratorToDelete}
+        open={hasGithubCredentials && !!collaboratorToDelete}
         onOpenChange={(open) => {
           if (!open) setCollaboratorToDelete(null);
         }}

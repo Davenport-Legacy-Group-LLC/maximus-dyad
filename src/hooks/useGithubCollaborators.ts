@@ -8,10 +8,12 @@ export function useGithubCollaborators(params: {
   appId: number;
   owner: string;
   repo: string;
+  enabled: boolean;
 }) {
   return useQuery({
     queryKey: queryKeys.github.collaborators(params),
     queryFn: () => ipc.github.listCollaborators({ appId: params.appId }),
+    enabled: params.enabled,
     // Refetch on every mount so access changes on GitHub show up promptly,
     // but not on window focus, which would repeat the error toast for a
     // failure that persists.

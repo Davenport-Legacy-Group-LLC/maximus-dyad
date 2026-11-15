@@ -158,8 +158,8 @@
     "neverAllow": "Ne jamais autoriser",
     "showTechnicalDetails": "Détails techniques",
     "hideTechnicalDetails": "Masquer les détails techniques",
-    "technicalName": "Nom technique :",
-    "technicalDescription": "Description d’origine :",
+    "technicalName": "Nom technique\u00a0:",
+    "technicalDescription": "Description d’origine\u00a0:",
     "permissionFor": "Autorisation pour {{action}}",
     "actions": {
       "add_dependency": { "label": "Installer des packages", "summary": "Télécharge du code tiers et peut exécuter des scripts d’installation." },

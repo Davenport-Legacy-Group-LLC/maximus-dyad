@@ -26,14 +26,24 @@ const showError = vi.hoisted(() => vi.fn());
 const showSuccess = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/toast", () => ({ showError, showSuccess }));
 
+const settingsState = vi.hoisted(() => ({
+  value: {
+    settings: null as null | { githubAccessToken?: { value: string } },
+    settingsLoading: false,
+  },
+}));
+vi.mock("@/hooks/useSettings", () => ({
+  useSettings: () => settingsState.value,
+}));
+
 import { GithubCollaboratorManager } from "./GithubCollaboratorManager";
 
 const repo = { githubOrg: "acme", githubRepo: "demo" };
 
 // Mirrors the app's QueryClient: 60s staleTime, no retries, and queries with
 // meta.showErrorToast report failures through showError.
-function createWrapper() {
-  const queryClient = new QueryClient({
+function createQueryClient() {
+  return new QueryClient({
     defaultOptions: { queries: { staleTime: 60_000, retry: false } },
     queryCache: new QueryCache({
       onError: (error, query) => {
@@ -41,6 +51,9 @@ function createWrapper() {
       },
     }),
   });
+}
+
+function createWrapper(queryClient = createQueryClient()) {
   return ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
@@ -49,6 +62,10 @@ function createWrapper() {
 describe("GithubCollaboratorManager", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    settingsState.value = {
+      settings: { githubAccessToken: { value: "test-token" } },
+      settingsLoading: false,
+    };
   });
 
   afterEach(() => {
@@ -75,6 +92,101 @@ describe("GithubCollaboratorManager", () => {
     expect(await screen.findByTestId("collaborator-item-octo")).toBeTruthy();
     expect(screen.getByTestId("collaborator-invite-input")).toBeTruthy();
     expect(screen.queryByTestId("collaborators-no-access")).toBeNull();
+    expect(showError).not.toHaveBeenCalled();
+  });
+
+  it("does not request collaborators while settings are pending or GitHub is signed out", async () => {
+    settingsState.value = { settings: null, settingsLoading: true };
+    const { rerender } = render(
+      <GithubCollaboratorManager appId={1} {...repo} />,
+      { wrapper: createWrapper() },
+    );
+
+    expect(
+      screen.getByTestId("collaborators-signed-out").textContent?.replace(/\s+/g, " ").trim(),
+    ).toBe("Connect your GitHub account above to view and manage collaborators.");
+    expect(screen.queryByTestId("collaborator-invite-input")).toBeNull();
+    expect(github.listCollaborators).not.toHaveBeenCalled();
+    expect(showError).not.toHaveBeenCalled();
+
+    settingsState.value = { settings: null, settingsLoading: false };
+    rerender(<GithubCollaboratorManager appId={1} {...repo} />);
+    expect(screen.getByTestId("collaborators-signed-out")).toBeTruthy();
+    expect(github.listCollaborators).not.toHaveBeenCalled();
+    expect(showError).not.toHaveBeenCalled();
+  });
+
+  it("loads current collaborators after GitHub credentials return", async () => {
+    github.listCollaborators
+      .mockResolvedValueOnce({
+        canManage: true,
+        collaborators: [{ login: "before-logout", avatar_url: "" }],
+      })
+      .mockResolvedValueOnce({
+        canManage: true,
+        collaborators: [{ login: "after-reconnect", avatar_url: "" }],
+      });
+    const { rerender } = render(
+      <GithubCollaboratorManager appId={1} {...repo} />,
+      { wrapper: createWrapper() },
+    );
+    expect(await screen.findByTestId("collaborator-item-before-logout")).toBeTruthy();
+
+    settingsState.value = { settings: null, settingsLoading: false };
+    rerender(<GithubCollaboratorManager appId={1} {...repo} />);
+    expect(screen.getByTestId("collaborators-signed-out")).toBeTruthy();
+    expect(screen.queryByTestId("collaborator-item-before-logout")).toBeNull();
+
+    settingsState.value = {
+      settings: { githubAccessToken: { value: "restored-token" } },
+      settingsLoading: false,
+    };
+    rerender(<GithubCollaboratorManager appId={1} {...repo} />);
+
+    expect(await screen.findByTestId("collaborator-item-after-reconnect")).toBeTruthy();
+    expect(github.listCollaborators).toHaveBeenCalledTimes(2);
+  });
+
+  it("hides cached and late collaborator results after GitHub credentials disappear", async () => {
+    const queryClient = createQueryClient();
+    let resolveRefresh!: (value: unknown) => void;
+    github.listCollaborators
+      .mockResolvedValueOnce({
+        canManage: true,
+        collaborators: [{ login: "cached-user", avatar_url: "" }],
+      })
+      .mockReturnValueOnce(
+        new Promise((resolve) => {
+          resolveRefresh = resolve;
+        }),
+      );
+    const { rerender } = render(
+      <GithubCollaboratorManager appId={1} {...repo} />,
+      { wrapper: createWrapper(queryClient) },
+    );
+    expect(await screen.findByTestId("collaborator-item-cached-user")).toBeTruthy();
+
+    await act(async () => {
+      void queryClient.invalidateQueries({
+        queryKey: ["github", "collaborators", 1, "acme", "demo"],
+      });
+    });
+    await waitFor(() => expect(github.listCollaborators).toHaveBeenCalledTimes(2));
+
+    settingsState.value = { settings: null, settingsLoading: false };
+    rerender(<GithubCollaboratorManager appId={1} {...repo} />);
+    expect(screen.getByTestId("collaborators-signed-out")).toBeTruthy();
+    expect(screen.queryByTestId("collaborator-item-cached-user")).toBeNull();
+    expect(screen.queryByTestId("collaborator-invite-input")).toBeNull();
+
+    await act(async () => {
+      resolveRefresh({
+        canManage: true,
+        collaborators: [{ login: "late-user", avatar_url: "" }],
+      });
+    });
+    expect(screen.queryByTestId("collaborator-item-late-user")).toBeNull();
+    expect(screen.queryByTestId("collaborator-invite-button")).toBeNull();
     expect(showError).not.toHaveBeenCalled();
   });
 

@@ -45,6 +45,7 @@ export const SETTING_IDS = {
   skipShellApprovalPrompts: "setting-skip-shell-approval-prompts",
   autoApproveSafeMcpTools: "setting-auto-approve-safe-mcp-tools",
   enableSandboxScriptExecution: "setting-enable-sandbox-script-execution",
+  importChatHistory: "setting-import-chat-history",
   blockUnsafeNpmPackages: "setting-block-unsafe-npm-packages",
   enablePnpmMinimumReleaseAgeWarning:
     "setting-enable-pnpm-minimum-release-age-warning",
@@ -468,6 +469,14 @@ export const SETTINGS_SEARCH_INDEX: SearchableSettingItem[] = [
       "security",
       "native",
     ],
+    sectionId: SECTION_IDS.advanced,
+    sectionLabel: "Advanced",
+  },
+  {
+    id: SETTING_IDS.importChatHistory,
+    label: "Import chat history",
+    description: "Merge chats from an older Dyad SQLite database",
+    keywords: ["chat", "history", "restore", "migration", "database"],
     sectionId: SECTION_IDS.advanced,
     sectionLabel: "Advanced",
   },

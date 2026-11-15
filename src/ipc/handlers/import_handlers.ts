@@ -1,10 +1,34 @@
 import { initialChatExecution } from "@/ipc/utils/chat_execution_selection";
-import { dialog } from "electron";
+import {
+  app,
+  BrowserWindow,
+  dialog,
+  type OpenDialogOptions,
+} from "electron";
 import fs from "fs/promises";
 import path from "path";
+import crypto from "node:crypto";
 import { createLoggedHandler } from "./safe_handle";
+import { createTypedHandler } from "./base";
+import { importContracts } from "@/ipc/types/import";
+import { getDatabasePath, getDb } from "@/db";
+import { getUserDataPath, getDyadAppPath } from "../../paths/paths";
+import { appOperationCoordinator } from "../services/app_operation_coordinator";
+import { withLock } from "../utils/lock_utils";
+import {
+  areProjectMatchesEqual,
+  currentDestinationApps,
+  getDefaultInstalledProfileDatabasePath,
+  matchedDestinationIds,
+  matchSourceProjects,
+  mergeChatHistory,
+  openReadOnlyHistoryDatabase,
+  resolveImportProfilePath,
+  sameDatabaseFile,
+  summarizeMatchedProjects,
+} from "../services/chat_history_import_service";
 import log from "electron-log";
-import { getDyadAppPath, isAppLocationAccessible } from "../../paths/paths";
+import { isAppLocationAccessible } from "../../paths/paths";
 import { apps } from "@/db/schema";
 import { db } from "@/db";
 import { chats } from "@/db/schema";
@@ -24,6 +48,27 @@ import { queryInvalidationBus } from "@/window_infrastructure/main/query_invalid
 
 const logger = log.scope("import-handlers");
 const handle = createLoggedHandler(logger);
+
+async function withChatHistoryAppLocks<Result>(
+  appIds: readonly number[],
+  index: number,
+  operation: () => Promise<Result>,
+): Promise<Result> {
+  const appId = appIds[index];
+  if (appId === undefined) return operation();
+  return appOperationCoordinator.run(
+    {
+      appId,
+      operation: "import-chat-history",
+      resources: [
+        { resource: "app-path", mode: "read" },
+        { resource: "chat-membership", mode: "write" },
+        { resource: "chat-content", mode: "read" },
+      ],
+    },
+    () => withChatHistoryAppLocks(appIds, index + 1, operation),
+  );
+}
 
 export function registerImportHandlers() {
   // Handler for selecting an app folder
@@ -161,6 +206,118 @@ export function registerImportHandlers() {
       });
       return { appId: app.id, chatId: chat.id };
     },
+  );
+
+  createTypedHandler(importContracts.importChatHistory, async (event) =>
+    withLock("chat-history-import", async () => {
+      const owner = BrowserWindow.fromWebContents(event.sender);
+      const pickerOptions: OpenDialogOptions = {
+        title: "Select an older Dyad SQLite database",
+        defaultPath: getDefaultInstalledProfileDatabasePath(
+          app.getPath("appData"),
+        ),
+        properties: ["openFile"],
+        filters: [{ name: "SQLite database", extensions: ["db"] }],
+      };
+      const selection = owner
+        ? await dialog.showOpenDialog(owner, pickerOptions)
+        : await dialog.showOpenDialog(pickerOptions);
+      if (selection.canceled || !selection.filePaths[0]) return null;
+
+      const sourcePath = selection.filePaths[0];
+      const selectedStats = await fs.stat(sourcePath);
+      if (!selectedStats.isFile()) {
+        throw new DyadError(
+          "Select a Dyad SQLite database file.",
+          DyadErrorKind.Validation,
+        );
+      }
+      if (await sameDatabaseFile(sourcePath, getDatabasePath())) {
+        throw new DyadError(
+          "The selected database is already in use by this Dyad profile.",
+          DyadErrorKind.Validation,
+        );
+      }
+
+      const source = openReadOnlyHistoryDatabase(sourcePath);
+      try {
+        const profilePath = resolveImportProfilePath(sourcePath);
+        const sourceProjects = await matchSourceProjects(
+          source,
+          await currentDestinationApps(db),
+          profilePath,
+          getDyadAppPath,
+        );
+        const countSummary = summarizeMatchedProjects(
+          source,
+          sourceProjects.matches,
+        );
+        const ownerMessage = {
+          type: "warning" as const,
+          title: "Import chat history?",
+          message: `This will merge ${countSummary.chats} main chats and ${countSummary.messages} messages for projects already registered in this Dyad profile. ${sourceProjects.unmatchedProjects} unmatched projects will be skipped.`,
+          detail:
+            "Existing conversations and the selected source database will not be replaced or changed. Secondary-agent threads and attachment files are not included.",
+          buttons: ["Import chat history", "Cancel"],
+          defaultId: 1,
+          cancelId: 1,
+          noLink: true,
+        };
+        const confirmation = owner
+          ? await dialog.showMessageBox(owner, ownerMessage)
+          : await dialog.showMessageBox(ownerMessage);
+        if (confirmation.response !== 0) return null;
+
+        const appIds = matchedDestinationIds(sourceProjects.matches);
+        const imported = await withChatHistoryAppLocks(
+          appIds,
+          0,
+          async () => {
+            const refreshed = await matchSourceProjects(
+              source,
+              await currentDestinationApps(db),
+              profilePath,
+              getDyadAppPath,
+            );
+            if (!areProjectMatchesEqual(sourceProjects.matches, refreshed.matches)) {
+              throw new DyadError(
+                "Project locations changed while chat history import was being confirmed. Try again.",
+                DyadErrorKind.Conflict,
+              );
+            }
+            return mergeChatHistory({
+              source,
+              destination: getDb(),
+              matches: refreshed.matches,
+              destinationProjectPaths: refreshed.destinationProjectPaths,
+              createBackup: async () => {
+                const backupDirectory = path.join(
+                  getUserDataPath(),
+                  "backups",
+                );
+                await fs.mkdir(backupDirectory, { recursive: true });
+                const backupPath = path.join(
+                  backupDirectory,
+                  `chat-history-import-${Date.now()}-${crypto.randomUUID()}.sqlite.db`,
+                );
+                await db.$client.backup(backupPath);
+              },
+            });
+          },
+        );
+        return {
+          ...imported,
+          skippedUnmatchedProjects: sourceProjects.unmatchedProjects,
+        };
+      } finally {
+        try {
+          source.exec("ROLLBACK");
+        } catch {
+          // The read transaction may already have ended after a database error.
+        }
+        source.close();
+      }
+    }),
   );
 
   logger.debug("Registered import IPC handlers");
