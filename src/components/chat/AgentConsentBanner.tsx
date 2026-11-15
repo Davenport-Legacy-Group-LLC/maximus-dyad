@@ -18,6 +18,7 @@ import {
   TooltipTrigger,
 } from "../ui/tooltip";
 import { useTranslation } from "react-i18next";
+import { getAgentToolPresentation } from "@/lib/agentToolPresentation";
 
 const INPUT_PREVIEW_COLLAPSED_LINES = 6;
 const INPUT_PREVIEW_EXPANDED_MAX_HEIGHT = "40vh";
@@ -37,6 +38,14 @@ export function AgentConsentBanner({
   queueTotal = 1,
 }: AgentConsentBannerProps) {
   const { t } = useTranslation("chat");
+  const { t: settingsT } = useTranslation("settings");
+  const technicalDetailsId = React.useId();
+  const [showTechnicalDetails, setShowTechnicalDetails] = React.useState(false);
+  const { label: actionLabel, summary } = getAgentToolPresentation(
+    consent.toolName,
+    settingsT,
+    consent.kind === "mcp",
+  );
   const {
     toolName,
     toolDescription,
@@ -92,7 +101,7 @@ export function AgentConsentBanner({
             {consent.confirmation === "shell-review-retry"
               ? "Retry safety review for"
               : "Allow"}{" "}
-            <span className="font-mono">{toolName}</span>
+            <span>{actionLabel}</span>
             {serverName && (
               <>
                 {" "}
@@ -106,18 +115,16 @@ export function AgentConsentBanner({
               </span>
             )}
           </span>
-          {toolDescription && (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger className="cursor-help">
-                  <Info className="w-3.5 h-3.5 text-muted-foreground" />
-                </TooltipTrigger>
-                <TooltipContent side="top" className="max-w-xs">
-                  <p className="text-xs">{toolDescription}</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          )}
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger className="cursor-help" aria-label={actionLabel}>
+                <Info className="w-3.5 h-3.5 text-muted-foreground" />
+              </TooltipTrigger>
+              <TooltipContent side="top" className="max-w-xs">
+                <p className="text-xs">{summary ?? toolDescription ?? actionLabel}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
           <button
             onClick={onClose}
             className="ml-auto flex-shrink-0 p-1 text-muted-foreground hover:text-foreground transition-colors rounded hover:bg-muted"
@@ -125,6 +132,45 @@ export function AgentConsentBanner({
           >
             <X className="w-3.5 h-3.5" />
           </button>
+        </div>
+        {summary && (
+          <p className="ml-6 mb-1.5 text-sm text-muted-foreground">{summary}</p>
+        )}
+        <div className="ml-6 mb-1.5">
+          <button
+            type="button"
+            aria-expanded={showTechnicalDetails}
+            aria-controls={technicalDetailsId}
+            onClick={() => setShowTechnicalDetails((expanded) => !expanded)}
+            className="text-xs text-muted-foreground hover:text-foreground hover:underline"
+          >
+            {settingsT(
+              showTechnicalDetails
+                ? "agentPermissions.hideTechnicalDetails"
+                : "agentPermissions.showTechnicalDetails",
+            )}
+          </button>
+          {showTechnicalDetails && (
+            <div
+              id={technicalDetailsId}
+              className="mt-1 space-y-1 rounded bg-muted p-2 text-xs"
+            >
+              <div>
+                <span className="font-medium">
+                  {settingsT("agentPermissions.technicalName")}:
+                </span>{" "}
+                <code>{toolName}</code>
+              </div>
+              {toolDescription && (
+                <div className="whitespace-pre-wrap break-words">
+                  <span className="font-medium">
+                    {settingsT("agentPermissions.technicalDescription")}:
+                  </span>{" "}
+                  {toolDescription}
+                </div>
+              )}
+            </div>
+          )}
         </div>
         {consent.subagent && (
           <p className="ml-6 mb-1.5 text-xs text-muted-foreground">
@@ -195,6 +241,7 @@ export function AgentConsentBanner({
             {inputHasOverflow && (
               <button
                 type="button"
+                aria-expanded={isInputExpanded}
                 className="mt-0.5 text-xs text-muted-foreground hover:text-foreground hover:underline"
                 onClick={() => setIsInputExpanded((v) => !v)}
               >
