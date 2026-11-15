@@ -511,8 +511,8 @@ it("does not format-retry a failed model stream", async () => {
     unavailable: true,
     reason: "Tool safety review failed during generation.",
   });
-  // The SDK's one transport retry remains distinct from verdict recovery.
-  expect(calls()).toBe(2);
+  // Only retryable API/transport errors qualify for the SDK's transport retry.
+  expect(calls()).toBe(1);
 });
 
 it("keeps MCP malformed verdicts on the existing ask fallback without format retry", async () => {
