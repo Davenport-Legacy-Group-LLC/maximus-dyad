@@ -167,7 +167,7 @@
       "web_search": { "label": "Rechercher sur le Web", "summary": "Recherche des informations sur le Web." },
       "web_crawl": { "label": "Consulter un site Web", "summary": "Récupère et examine des pages d’un site Web." },
       "reinstall_and_restart_app": { "label": "Réinstaller les packages et redémarrer l’aperçu", "summary": "Réinstalle les packages du projet et redémarre l’aperçu." },
-      "run_shell": { "label": "Exécuter une commande", "summary": "Exécute une commande sur votre ordinateur a0; chaque commande nécessite une vérification de sécurité indépendante." },
+      "run_shell": { "label": "Exécuter une commande", "summary": "Exécute une commande sur votre ordinateur\u00a0; chaque commande nécessite une vérification de sécurité indépendante." },
       "write_file": { "label": "Écrire un fichier", "summary": "Crée ou écrit un fichier du projet." },
       "search_replace": { "label": "Modifier le texte correspondant", "summary": "Remplace le texte correspondant dans un fichier du projet." },
       "read_file": { "label": "Lire un fichier", "summary": "Lit un fichier du projet." },

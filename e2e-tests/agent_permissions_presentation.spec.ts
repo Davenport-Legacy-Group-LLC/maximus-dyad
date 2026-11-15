@@ -12,14 +12,20 @@ test("settings shows friendly agent permissions with expandable technical detail
     ),
   ).toBeVisible();
   await expect(po.page.getByText("Install packages", { exact: true })).toBeVisible();
+  await expect(
+    po.page.getByText(
+      "Downloads third-party code and may run package install scripts.",
+    ),
+  ).toBeVisible();
 
-  const dependencyRow = po.page
-    .getByText("Install packages", { exact: true })
-    .locator("xpath=../../..");
+  const dependencyRow = po.page.getByTestId("agent-permission-add_dependency");
   const detailsButton = dependencyRow.getByRole("button", {
     name: "Technical details",
   });
   await expect(detailsButton).toHaveAttribute("aria-expanded", "false");
+  await expect(
+    dependencyRow.getByText("add_dependency", { exact: true }),
+  ).toBeHidden();
   await detailsButton.click();
   await expect(detailsButton).toHaveAttribute("aria-expanded", "true");
   await expect(dependencyRow.getByText("add_dependency", { exact: true })).toBeVisible();
@@ -30,5 +36,15 @@ test("settings shows friendly agent permissions with expandable technical detail
   ).toBeVisible();
   await expect(
     po.page.getByRole("combobox", { name: "Permission for Install packages" }),
+  ).toBeVisible();
+  await detailsButton.click();
+  await expect(detailsButton).toHaveAttribute("aria-expanded", "false");
+  await expect(
+    dependencyRow.getByText("add_dependency", { exact: true }),
+  ).toBeHidden();
+  await expect(
+    po.page.getByText(
+      "Downloads third-party code and may run package install scripts.",
+    ),
   ).toBeVisible();
 });

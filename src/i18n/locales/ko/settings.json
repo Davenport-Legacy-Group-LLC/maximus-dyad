@@ -167,7 +167,7 @@
       "web_search": { "label": "웹 검색", "summary": "웹에서 정보를 검색합니다." },
       "web_crawl": { "label": "웹사이트 살펴보기", "summary": "웹사이트 페이지를 가져와 확인합니다." },
       "reinstall_and_restart_app": { "label": "패키지 재설치 및 미리보기 재시작", "summary": "프로젝트 패키지를 재설치하고 미리보기를 다시 시작합니다." },
-      "run_shell": { "label": "명령 실행", "summary": "명령을 실행합니다. 별도의 안전 검토가 계속 적용될 수 있습니다." },
+      "run_shell": { "label": "명령 실행", "summary": "컴퓨터에서 명령을 실행합니다. 모든 명령은 독립적인 안전 검토가 필요합니다." },
       "write_file": { "label": "파일 작성", "summary": "프로젝트 파일을 만들거나 작성합니다." },
       "search_replace": { "label": "일치하는 텍스트 수정", "summary": "프로젝트 파일에서 일치하는 텍스트를 바꿉니다." },
       "read_file": { "label": "파일 읽기", "summary": "프로젝트 파일을 읽습니다." },

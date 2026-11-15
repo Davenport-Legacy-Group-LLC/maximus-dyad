@@ -162,7 +162,7 @@
       "web_search": { "label": "搜索网页", "summary": "在网页上搜索信息。" },
       "web_crawl": { "label": "查看网站", "summary": "获取并检查网站页面。" },
       "reinstall_and_restart_app": { "label": "重新安装软件包并重启预览", "summary": "重新安装项目软件包并重启预览。" },
-      "run_shell": { "label": "运行命令", "summary": "运行命令；独立的安全审查仍可能执行。" },
+      "run_shell": { "label": "运行命令", "summary": "在你的计算机上运行命令。每条命令都需要独立的安全审查。" },
       "write_file": { "label": "写入文件", "summary": "创建或写入项目文件。" },
       "search_replace": { "label": "编辑匹配文本", "summary": "替换项目文件中的匹配文本。" },
       "read_file": { "label": "读取文件", "summary": "读取项目文件。" },

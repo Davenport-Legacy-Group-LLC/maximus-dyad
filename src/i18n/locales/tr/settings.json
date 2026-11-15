@@ -167,7 +167,7 @@
       "web_search": { "label": "Web'de ara", "summary": "Web'de bilgi arar." },
       "web_crawl": { "label": "Web sitesini incele", "summary": "Bir web sitesinin sayfalarını alır ve inceler." },
       "reinstall_and_restart_app": { "label": "Paketleri yeniden yükle ve önizlemeyi yeniden başlat", "summary": "Proje paketlerini yeniden yükler ve önizlemeyi yeniden başlatır." },
-      "run_shell": { "label": "Komut çalıştır", "summary": "Bir komut çalıştırır; bağımsız güvenlik incelemesi yine uygulanabilir." },
+      "run_shell": { "label": "Komut çalıştır", "summary": "Bilgisayarınızda bir komut çalıştırır. Her komut bağımsız bir güvenlik incelemesi gerektirir." },
       "write_file": { "label": "Dosya yaz", "summary": "Proje dosyası oluşturur veya yazar." },
       "search_replace": { "label": "Eşleşen metni düzenle", "summary": "Proje dosyasındaki eşleşen metni değiştirir." },
       "read_file": { "label": "Dosya oku", "summary": "Bir proje dosyasını okur." },

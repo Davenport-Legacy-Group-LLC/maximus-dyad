@@ -61,17 +61,42 @@ describe("AgentToolsSettings", () => {
 
     const disclosure = screen.getAllByRole("button", { name: "Technical details" })[0];
     expect(disclosure.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByText("write_file")).toBeNull();
+    expect(
+      screen.queryByText(
+        "Writes the requested content to a file in the current project.",
+      ),
+    ).toBeNull();
     await user.click(disclosure);
-    expect(screen.getByText("write_file")).toBeTruthy();
-    expect(screen.getByText("Writes the requested content to a file in the current project.")).toBeTruthy();
+    expect(screen.getByText("write_file")).toBeVisible();
+    expect(
+      screen.getByText(
+        "Writes the requested content to a file in the current project.",
+      ),
+    ).toBeVisible();
+    await user.click(disclosure);
+    expect(screen.queryByText("write_file")).toBeNull();
+    expect(
+      screen.queryByText(
+        "Writes the requested content to a file in the current project.",
+      ),
+    ).toBeNull();
 
     const selector = screen.getByRole("combobox", { name: "Permission for Write a file" });
     await user.click(selector);
     await user.click(screen.getByRole("option", { name: "Always allow" }));
     expect(setConsent).toHaveBeenCalledWith({ toolName: "write_file", consent: "always" });
 
-    await user.click(screen.getByRole("button", { name: "Default allowed tools (1)" }));
-    expect(screen.getByText("Read a file")).toBeTruthy();
+    const autoApprovedDisclosure = screen.getByRole("button", {
+      name: "Default allowed tools (1)",
+    });
+    expect(screen.queryByText("Read a file")).toBeNull();
+    await user.click(autoApprovedDisclosure);
+    expect(screen.getByText("Read a file")).toBeVisible();
+    expect(screen.getByTestId("agent-permission-read_file")).toBeVisible();
+    await user.click(autoApprovedDisclosure);
+    expect(screen.queryByText("Read a file")).toBeNull();
+    expect(screen.queryByTestId("agent-permission-read_file")).toBeNull();
   });
 
   it("uses exact plugin names and readable fallback labels without inventing summaries", () => {
